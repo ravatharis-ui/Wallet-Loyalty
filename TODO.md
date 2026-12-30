@@ -146,6 +146,11 @@ Les six migrations du dossier `supabase/migrations/` sont en place sur le projet
 de production. Toute nouvelle migration s'ajoute ici tant qu'elle n'est pas
 exécutée dans le SQL Editor.
 
+- [ ] **Migration `20260110000000_wallet_passes.sql`** : cartes Apple Wallet.
+      Table des appareils enregistrés, colonne `pass_updated_at` et déclencheur
+      qui la met à jour dès que les points changent. Sans elle, le
+      téléchargement d'une carte échoue ; le reste continue de fonctionner.
+
 - [x] ~~Migration `20260109000000_campaigns.sql`~~ : canal, objet, image, envoi
       programmé et nouvelles audiences. Appliquée et vérifiée.
 
@@ -211,6 +216,25 @@ références. À reconsidérer après trois installations, avec de vrais retours
 
 - [ ] Sentry, quand il y aura des clients payants : aujourd'hui une erreur
       serveur ne remonte à personne.
+
+### 🍎 Apple Wallet
+
+- [ ] **Compte Apple Developer** (99 €/an) : s'inscrire en « Individual », pas
+      en « Organization » — cette dernière exige un numéro D-U-N-S, dont
+      l'obtention prend des semaines. Le nom affiché sur la carte vient du
+      pass, pas du compte Apple.
+- [ ] **Pass Type ID, certificat et variables Vercel** : procédure complète et
+      vérifiée dans `APPLE-WALLET.md`. Aucun Mac nécessaire.
+- [ ] **Visuel officiel « Add to Apple Wallet »** : le bouton actuel est fait
+      maison. Les règles d'Apple imposent leur image ; à substituer avant toute
+      diffusion large.
+- [ ] ⚠️ **Le certificat expire au bout d'un an.** Passé cette date, plus
+      aucune carte ne peut être émise ni mise à jour. À noter dans un agenda le
+      jour de sa création.
+- [ ] **Rien n'a pu être testé contre Apple** : l'assemblage du `.pkpass` est
+      vérifié (pass.json, manifeste, signature, icônes, code QR), mais la
+      signature réelle, l'enregistrement des appareils et les notifications
+      APNs ne le seront qu'avec un vrai certificat.
 
 ### 🟢 Après le premier client payant
 

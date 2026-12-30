@@ -53,6 +53,8 @@ pnpm dev
    - `20260108000000_push_notifications.sql` — abonnements push et canal `push`
    - `20260109000000_campaigns.sql` — canal, objet, image, envoi programmé et
      nouvelles audiences des campagnes
+   - `20260110000000_wallet_passes.sql` — cartes Apple Wallet : appareils
+     enregistrés et fraîcheur du pass
 3. Dans **Authentication → Providers → Email**, activer Email/Password.
    Pour le MVP, désactiver « Confirm email » afin que l'inscription commerçant
    ouvre directement le dashboard (sinon le commerçant doit confirmer son email
