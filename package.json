@@ -25,6 +25,7 @@
     "date-fns": "^4.1.0",
     "lucide-react": "^0.475.0",
     "next": "16.3.5",
+    "passkit-generator": "^3.7.2",
     "qrcode": "^1.5.4",
     "react": "19.2.8",
     "react-dom": "19.2.8",

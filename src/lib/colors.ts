@@ -49,3 +49,15 @@ export function relativeLuminance(hex: string): number {
 export function readableTextColor(background: string): "#ffffff" | "#111827" {
   return relativeLuminance(background) > 0.45 ? "#111827" : "#ffffff";
 }
+
+/**
+ * Convertit une couleur hexadécimale en `rgb(r, g, b)`.
+ * Apple Wallet n'accepte pas la notation hexadécimale dans un pass.
+ */
+export function hexToRgbString(hex: string): string {
+  const value = safeCardColor(hex).slice(1);
+  const r = parseInt(value.slice(0, 2), 16);
+  const g = parseInt(value.slice(2, 4), 16);
+  const b = parseInt(value.slice(4, 6), 16);
+  return `rgb(${r}, ${g}, ${b})`;
+}

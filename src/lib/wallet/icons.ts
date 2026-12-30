@@ -1,0 +1,23 @@
+/**
+ * Icônes de la carte Apple Wallet, encodées en base64.
+ *
+ * Apple exige un `icon.png` dans chaque pass. Les fichiers sont embarqués ici
+ * plutôt que lus sur le disque : sur une fonction serverless, `public/` est
+ * servi par le CDN et n'est pas garanti présent sur le système de fichiers.
+ * Trois tailles, quelques centaines d'octets chacune.
+ */
+
+const ICON_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAB0AAAAdCAIAAADZ8fBYAAAA4klEQVR4nOyVQQqCQBSGrVxIU5hkELnJld4gPUGSRzDDyOPk3l0u0pa5syvkFbJsLYgeIVcxG0cJJYT5Vo/5//fzGB4z5GI+I1qgT7QDzsW5MCRC4/mlru/KVNu2kyQpU1HzxvHbu3iCKB5Mc8qysLRRVWbCIHpR8xZEjyjL86Jw3XN4D7/nHMehGytyy7j6fpZnzefeggBt+GUfTo5T6ak7r6ZtlbVSFEMAKIqq9P9jf2HgfWjyHmD2hlHp6dr7MBiPQJlG0/TRsmRpBQAQBUGS5fj5StOUqEEP/5s4t8O5HwAAAP//M0UaKwAAAAZJREFUAwATiTPmpyiRbQAAAABJRU5ErkJggg==";
+
+const ICON2X_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAADoAAAA6CAIAAABu2d1/AAABk0lEQVR4nOzZMU/CQBTA8VeLaRvB2AEwDrggUw2OhjAKowwkuGFYcMFPgBOTzDKCfIea8BHYFRYGwbBhhIFEFqCxsYmDwRjv7l3S+H7T9ZIm/6HNu+QCB/th8I8t8BXKxUS5mCgXE+ViolxMlIuJcjH5LDcArPL5fPGyCH9Xv613u11gwp5r2/ZgMEgkEqep1EWh4G2Ox+PZbOqtFUXRdN3QDU3TDMPQdd1duPt7pgms2HOXy2X/09t0+pXbbrfvW62fXqlWb8pXZeDAnstg9DICPlJzh8Nn4CM19+mxB3yk5i4W74exGHCgMYFJUu5do+GOFeAmI1dV1Ww2G4lGgZuMX82yjt2RBiIIzi2VSrnc+bfNUHAXBPk3J7KNNp4ZkskT+8EGEWR8u/1+b7VagQgyctfrdafTeZ1MgJukIXxdqYAINNUwUS4mn+WqoeAOsIofxdPp9FkmY1mWt+M4jmma4UhkWw3M53P3EYRSmK8Bf51VrWazVquBUArdWiKiXEyUi4lyMVEuJsrFRLmYKBfTBwAAAP//if95JgAAAAZJREFUAwACrV64LEkmsgAAAABJRU5ErkJggg==";
+
+const ICON3X_BASE64 =
+  "iVBORw0KGgoAAAANSUhEUgAAAFcAAABXCAIAAAD+qk47AAACZ0lEQVR4nOzcS28SURjG8bdYLkVdCUGskYuRJha7sgsWdVOxsakfwW7ttu5ZYb8D9hOwpbtaiZfuisReVnVFwdZhSpcOrIjz0KRRY1Bjz8wZ+/wygQwZFvwzc+ZwEhi9cT0qF55PiBVOsQKwArACsAKwArACsAKwArACsAKwArACsAKwArACsAKwArACsAKwArACsAKMihr3pqbi8bicq0/7+41GQxRQVeHZ0tKThQU5VysrL1ZfrooCl65euSwKmKZ5ePj56OhLt9sNBgPhcFj+2ebm+3q9LgqoOhc+1Gr2drb75u27dDp1tlutVsvl8k9vCfr9ATsYBANBP54HD3cymXw+LyqpqjBcu91+tb7+hwfncrn/s8Jf2dnZFcU8cKe0rK8nJx1RyRvzhVarJSp5o0KzqbaCB8YF21qlcmyae7t7ooY3KmwMiDL8HgGsAKwA+lYoFAqVtcr4zXFRT9/RcfZhPpVKhkIhUU/TCvaHTyRuiVM0rXB/etrnc+5qdadCLBZ7NDc35IAHMzPiIHcqzA6INninBHfOhV+uNX3PviKeLi6KUzRda7Isy8kKml4R9pplv98Xp2haodfrHRw0xSn6jo7V1xvb2x/tHKKevjPoYrEoTuGdElgBWAFYAVgBWAFYAVgBnKgweXdybOyH5cNoNGq/KNoYUfRr84nMxPLz5dTtdDIxbAW10zk2jLZhGLWtrVKpJC5RNYNOpJKP5+d/e1gkErW3bDYbiVxzscII/3lAODqeYgVgBWAFYAVgBWAFYAVgBWAFYAVgBWAFYAVgBWAFYAVgBWAFYAVgBWAFYAX4BgAA//8DmrvBAAAABklEQVQDADbAixrXmOKpAAAAAElFTkSuQmCC";
+
+export const PASS_ICONS = {
+  "icon.png": Buffer.from(ICON_BASE64, "base64"),
+  "icon@2x.png": Buffer.from(ICON2X_BASE64, "base64"),
+  "icon@3x.png": Buffer.from(ICON3X_BASE64, "base64"),
+} as const;

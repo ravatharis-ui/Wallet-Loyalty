@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# Le modele de configuration, lui, doit etre versionne : c'est le seul endroit
+# qui documente les cles attendues, et il ne contient aucune valeur reelle.
+!.env.example
 
 # vercel
 .vercel

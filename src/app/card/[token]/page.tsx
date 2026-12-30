@@ -6,6 +6,8 @@ import { QrCode } from "@/components/qr-code";
 import { Alert } from "@/components/ui/alert";
 import { AddToHomeScreen } from "@/components/add-to-home-screen";
 import { PushOptIn } from "@/components/push-opt-in";
+import { WalletButton } from "@/components/wallet-button";
+import { isWalletConfigured } from "@/lib/wallet/pass";
 import { ReferralShare } from "@/components/referral-share";
 import { appUrl } from "@/lib/env";
 import { formatDate, formatEuros } from "@/lib/utils";
@@ -226,6 +228,8 @@ export default async function CardPage({
           />
         </section>
       ) : null}
+
+      {isWalletConfigured() ? <WalletButton token={customer.card_token} /> : null}
 
       <PushOptIn token={customer.card_token} businessName={business.name} />
 

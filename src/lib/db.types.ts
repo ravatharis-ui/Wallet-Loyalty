@@ -104,6 +104,8 @@ export interface Customer {
   referral_rewarded_at: string | null;
   /** Dernière fois que le client a été prévenu qu'il pouvait échanger. */
   reward_notified_at: string | null;
+  /** Dernière modification visible sur sa carte Apple Wallet. */
+  pass_updated_at: string;
   total_visits: number;
   current_points: number;
   last_visit_at: string | null;
@@ -211,4 +213,15 @@ export interface PushSubscriptionRow {
   auth: string;
   created_at: string;
   last_used_at: string | null;
+}
+
+/** Appareil ayant installé la carte Apple Wallet d'un client. */
+export interface PassRegistration {
+  id: string;
+  business_id: string;
+  customer_id: string;
+  device_library_identifier: string;
+  push_token: string;
+  created_at: string;
+  updated_at: string;
 }

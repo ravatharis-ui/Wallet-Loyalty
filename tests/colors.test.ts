@@ -6,6 +6,7 @@ import {
   relativeLuminance,
   DEFAULT_CARD_COLOR,
   CARD_COLOR_PRESETS,
+  hexToRgbString,
 } from "@/lib/colors";
 
 describe("couleur de carte", () => {
@@ -41,5 +42,16 @@ describe("couleur de carte", () => {
       // Seuil WCAG AA pour du texte de grande taille.
       expect(contrast).toBeGreaterThan(3);
     }
+  });
+});
+
+describe("couleurs Apple Wallet", () => {
+  it("convertit en rgb(), seule notation acceptée par un pass", () => {
+    expect(hexToRgbString("#1a1815")).toBe("rgb(26, 24, 21)");
+    expect(hexToRgbString("#ffffff")).toBe("rgb(255, 255, 255)");
+  });
+
+  it("retombe sur la couleur par défaut si la valeur est invalide", () => {
+    expect(hexToRgbString("rouge")).toBe(hexToRgbString(DEFAULT_CARD_COLOR));
   });
 });

@@ -5,6 +5,7 @@ import { requireMerchant } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { cardTokenSchema, uuidSchema, amountSchema } from "@/lib/validation";
 import { notifyRewardAvailable } from "@/lib/email/notify";
+import { notifyWalletPass } from "@/lib/wallet/apns";
 import type {
   AddVisitResult,
   Customer,
@@ -222,6 +223,15 @@ export async function addVisitAction(customerId: string, amount?: string): Promi
     }
   }
 
+  // La carte Apple Wallet du client affiche son solde : sans cette
+  // notification, elle resterait sur l'ancien chiffre jusqu'à ce qu'il la
+  // rouvre. Un échec ici ne doit pas remettre la visite en cause.
+  try {
+    await notifyWalletPass(result.customer_id);
+  } catch {
+    // tracé côté APNs
+  }
+
   revalidatePath("/dashboard");
   revalidatePath("/dashboard/customers");
   revalidatePath("/dashboard/rewards");
@@ -289,6 +299,12 @@ export async function redeemTierAction(
     return {
       error: `Il manque ${result.points_cost - result.current_points} points pour cette récompense.`,
     };
+  }
+
+  try {
+    await notifyWalletPass(customer.data);
+  } catch {
+    // tracé côté APNs
   }
 
   revalidatePath("/dashboard");
